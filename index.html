@@ -172,7 +172,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2818436,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3292400,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -268,6 +268,10 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 
 	function startGame() {
+		// The saved run lives in IndexedDB: ask the browser not to evict it (it may say no).
+		if (navigator.storage && navigator.storage.persist) {
+			navigator.storage.persist().catch(() => {});
+		}
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
